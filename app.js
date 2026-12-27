@@ -223,17 +223,20 @@
   }
   if (qtyEl) qtyEl.addEventListener('input', updateTotal);
 
-  // اختيار خدمة من جدول الأسعار
+  // اختيار خدمة من جدول الأسعار (الضغط على الصف)
   document.addEventListener('click', function (e) {
-    var a = e.target.closest ? e.target.closest('[data-svc]') : null;
-    if (!a || !svcSelect) return;
-    var id = a.getAttribute('data-svc');
-    if (svcSelect.querySelector('option[value="' + id + '"]')) {
-      svcSelect.value = id;
-      var s = currentSvc();
-      if (s && qtyEl) qtyEl.value = String(s.min);
-      updateTotal();
-    }
+    var row = e.target.closest ? e.target.closest('tr[data-svc]') : null;
+    if (!row || !svcSelect) return;
+    var id = row.getAttribute('data-svc');
+    if (!svcSelect.querySelector('option[value="' + id + '"]')) return;
+    svcSelect.value = id;
+    var s = currentSvc();
+    if (s && qtyEl) qtyEl.value = String(s.min);
+    updateTotal();
+    Array.prototype.forEach.call(document.querySelectorAll('tr[data-svc]'), function (r) {
+      r.classList.toggle('picked', r === row);
+    });
+    if (orderForm && orderForm.scrollIntoView) orderForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
 
   if (loginForm) {
