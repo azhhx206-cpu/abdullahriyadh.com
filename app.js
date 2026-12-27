@@ -14,7 +14,8 @@
     services: 'الخدمات والأسعار | خدماتك',
     about: 'من نحن | خدماتك',
     account: 'حسابي | خدماتك',
-    contact: 'تواصل | خدماتك'
+    orders: 'طلباتي | خدماتك',
+    topup: 'شحن رصيد | خدماتك'
   };
 
   function route() {
@@ -64,6 +65,9 @@
   var gate = document.getElementById('gate');
   var panel = document.getElementById('panel');
   var balEl = document.getElementById('bal');
+  var bal2 = document.getElementById('bal2');
+  var ordersBody2 = document.getElementById('ordersBody2');
+  var topupForm = document.getElementById('topupForm');
   var whoName = document.getElementById('whoName');
   var whoEmail = document.getElementById('whoEmail');
   var svcSelect = document.getElementById('svcSelect');
@@ -139,28 +143,41 @@
     var s = currentSvc();
     if (!s) { totalEl.textContent = '٠'; svcHint.textContent = ''; return; }
     var q = Math.max(0, Math.floor(Number(qtyEl.value) || 0));
-    var amount = Math.ceil((s.price * q) / 1000);
+    var amount = Math.ceil((s.price * q) / 1000) + 1000;
     totalEl.textContent = fmt(amount);
     svcHint.textContent = 'السعر: ' + fmt(s.price) + ' د.ع لكل ١٠٠٠ ' + s.unit +
       ' — الكمية من ' + fmt(s.min) + ' إلى ' + fmt(s.max);
   }
 
   function renderOrders(list) {
-    if (!ordersBody) return;
-    ordersBody.innerHTML = '';
-    if (!list || !list.length) {
-      var tr = document.createElement('tr');
-      var td = document.createElement('td');
-      td.colSpan = 5; td.textContent = 'ما عندك طلبات بعد';
-      tr.appendChild(td); ordersBody.appendChild(tr);
-      return;
-    }
-    var labels = { sent: 'مرسل', pending: 'قيد الانتظار', failed: 'فشل (رجع المبلغ)' };
-    list.forEach(function (o) {
-      var tr = document.createElement('tr');
-      [String(o.id), o.service_name, fmt(o.quantity), fmt(o.cost) + ' د.ع', labels[o.status] || o.status]
-        .forEach(function (v) { var td = document.createElement('td'); td.textContent = v; tr.appendChild(td); });
-      ordersBody.appendChild(tr);
+    var labels = { sent: 'مرسل', pending: 'قيد الانتظار', failed: 'فشل (رجع المبلغ)', cancelled: 'ملغى (رجع المبلغ)' };
+    [ordersBody, ordersBody2].forEach(function (body) {
+      if (!body) return;
+      body.innerHTML = '';
+      if (!list || !list.length) {
+        var tr = document.createElement('tr');
+        var td = document.createElement('td');
+        td.colSpan = 6; td.textContent = 'ما عندك طلبات بعد';
+        tr.appendChild(td); body.appendChild(tr);
+        return;
+      }
+      list.forEach(function (o) {
+        var tr = document.createElement('tr');
+        var total = (o.cost || 0) + (o.fee || 0);
+        [String(o.id), o.service_name, fmt(o.quantity), fmt(total) + ' د.ع', labels[o.status] || o.status]
+          .forEach(function (v) { var td = document.createElement('td'); td.textContent = v; tr.appendChild(td); });
+        var act = document.createElement('td');
+        if (o.status === 'sent' || o.status === 'pending') {
+          var b = document.createElement('button');
+          b.type = 'button'; b.className = 'btn ghost sm'; b.textContent = 'إلغاء';
+          b.setAttribute('data-cancel', String(o.id));
+          act.appendChild(b);
+        } else {
+          act.textContent = '—';
+        }
+        tr.appendChild(act);
+        body.appendChild(tr);
+      });
     });
   }
 
@@ -175,6 +192,7 @@
       closeGate();
       if (panel) panel.hidden = false;
       if (balEl) balEl.textContent = fmt(r.user.balance);
+      if (bal2) bal2.textContent = fmt(r.user.balance);
       if (whoName) whoName.textContent = r.user.name || 'زبون';
       if (whoEmail) whoEmail.textContent = r.user.email;
       return api('/api/orders').then(function (o) { renderOrders(o.orders || []); });
@@ -280,6 +298,34 @@
         orderForm.reset();
         loadAccount();
       });
+    });
+  }
+
+  // إلغاء طلب
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-cancel]') : null;
+    if (!b) return;
+    b.disabled = true;
+    api('/api/orders/' + b.getAttribute('data-cancel') + '/cancel', { method: 'POST' }).then(function (r) {
+      if (!r.ok) { b.disabled = false; alert(r.error || 'فشل الإلغاء'); return; }
+      if (balEl) balEl.textContent = fmt(r.balance);
+      if (bal2) bal2.textContent = fmt(r.balance);
+      loadAccount();
+    });
+  });
+
+  if (topupForm) {
+    topupForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = topupForm.elements;
+      var msg = document.getElementById('topupMsg');
+      showMsg(msg, 'جاري إرسال الطلب...', true);
+      api('/api/topup-request', { method: 'POST', body: { amount: Number(f.amount.value), note: f.note.value } })
+        .then(function (r) {
+          if (!r.ok) { showMsg(msg, r.error || 'فشل الإرسال', false); return; }
+          showMsg(msg, r.message || 'وصل طلب الشحن', true);
+          topupForm.reset();
+        });
     });
   }
 
