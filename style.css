@@ -194,3 +194,36 @@ footer{border-top:1px solid var(--line); padding-block:26px; color:var(--muted);
 .price-table .price{color:var(--accent); font-weight:800; white-space:nowrap}
 .price-table .price small{color:var(--muted); font-weight:400; font-size:12.5px}
 .btn.sm{min-height:38px; padding:6px 18px; font-size:14.5px; border-radius:11px}
+
+/* ===== Account ===== */
+.auth-grid{display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.form{display:flex; flex-direction:column; gap:14px}
+.form h3{margin:0}
+.form label{display:flex; flex-direction:column; gap:6px; font-size:14.5px; color:var(--muted); font-weight:600}
+.form input,.form select{
+  min-height:48px; padding:10px 14px; border-radius:12px; font-size:16px; font-family:inherit;
+  background:#0a1424; border:1px solid var(--line); color:var(--text);
+}
+.form input:focus,.form select:focus{outline:2px solid var(--accent); outline-offset:1px; border-color:var(--accent)}
+.form .btn{width:100%}
+.msg{margin:0; font-size:14.5px; min-height:20px}
+.msg.ok{color:#7ee0a8}
+.msg.err{color:#ff9b9b}
+.hint{margin:0; color:var(--muted); font-size:14px}
+.total{margin:0; color:#c6d6f2; font-size:16px}
+.total strong{color:var(--accent); font-size:20px}
+
+.balance-card{
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:18px;
+  background:linear-gradient(135deg,rgba(56,189,248,.14),rgba(129,140,248,.10));
+  border:1px solid rgba(56,189,248,.4); border-radius:var(--radius); padding:24px 26px; margin-bottom:18px;
+}
+.balance-card .lbl{display:block; color:var(--muted); font-size:14px; margin-bottom:4px}
+.balance-card strong{font-size:38px; color:var(--accent); font-weight:800}
+.balance-card small{color:var(--muted); font-size:15px}
+.balance-card .who{display:flex; flex-direction:column; align-items:flex-end; gap:4px; text-align:end}
+.balance-card .who span{font-weight:700}
+.balance-card .who small{color:var(--muted); font-size:13.5px}
+.order-form{margin-bottom:26px}
+.sub-head{margin:0 0 12px; font-size:20px}
+.orders-table td:first-child{color:var(--muted); font-weight:400}
