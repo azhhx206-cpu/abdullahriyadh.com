@@ -275,3 +275,16 @@ footer{border-top:1px solid var(--line); padding-block:26px; color:var(--muted);
 
 .price-table tbody tr[data-svc]{cursor:pointer}
 .price-table tbody tr.picked{background:rgba(34,211,238,.12); box-shadow:inset 3px 0 0 var(--accent2)}
+
+/* ===== طرق الدفع ===== */
+.pay-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:18px; align-items:start}
+.pay-card h3{margin:0 0 10px; font-size:19px}
+.pay-text{color:var(--muted); font-size:14.5px; line-height:1.9; margin:0 0 14px}
+.pay-num{display:flex; flex-wrap:wrap; align-items:center; gap:10px; background:rgba(168,85,247,.10);
+  border:1px solid var(--line); border-radius:14px; padding:12px 14px; margin-bottom:16px}
+.pay-num .lbl{color:var(--muted); font-size:13px}
+.pay-num strong{font-size:22px; direction:ltr; unicode-bidi:embed; color:var(--accent2)}
+.qr-box{display:flex; flex-direction:column; align-items:center; gap:8px}
+.qr-box img{background:#fff; padding:10px; border-radius:16px; width:100%; max-width:260px; height:auto}
+.qr-cap{color:var(--muted); font-size:13px}
+.pay-note{margin:14px 0 0; color:var(--accent3); font-size:14px; font-weight:700}
