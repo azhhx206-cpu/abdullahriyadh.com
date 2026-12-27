@@ -4,15 +4,17 @@
   var y = document.getElementById('y');
   if (y) y.textContent = String(new Date().getFullYear());
 
+  var API = 'https://abdullahriyadh-api.azhhx206.workers.dev';
+  var TOKEN_KEY = 'ar_token';
+
   var pages = Array.prototype.slice.call(document.querySelectorAll('[data-page]'));
   var links = Array.prototype.slice.call(document.querySelectorAll('[data-route]'));
   var titles = {
-    home: 'خدمات انستغرام | عبدالله رياض الزبيدي — رشق متابعين',
-    services: 'الخدمات والأسعار | خدمات انستغرام',
-    about: 'من نحن | خدمات انستغرام',
-    dev: 'المطور | عبدالله رياض الزبيدي',
-    account: 'حسابي | خدمات انستغرام',
-    contact: 'تواصل ويّه | عبدالله رياض الزبيدي'
+    home: 'خدماتك | خدمات انستغرام — رشق متابعين',
+    services: 'الخدمات والأسعار | خدماتك',
+    about: 'من نحن | خدماتك',
+    account: 'حسابي | خدماتك',
+    contact: 'تواصل | خدماتك'
   };
 
   function route() {
@@ -59,13 +61,8 @@
   route();
 
   // ===== الحساب والرصيد =====
-  var API = 'https://abdullahriyadh-api.azhhx206.workers.dev';
-  var TOKEN_KEY = 'ar_token';
-
-  var authBox = document.getElementById('authBox');
+  var gate = document.getElementById('gate');
   var panel = document.getElementById('panel');
-  if (!panel) return;
-
   var balEl = document.getElementById('bal');
   var whoName = document.getElementById('whoName');
   var whoEmail = document.getElementById('whoEmail');
@@ -74,6 +71,10 @@
   var svcHint = document.getElementById('svcHint');
   var totalEl = document.getElementById('total');
   var ordersBody = document.getElementById('ordersBody');
+  var loginForm = document.getElementById('loginForm');
+  var regForm = document.getElementById('regForm');
+  var orderForm = document.getElementById('orderForm');
+  var logoutBtn = document.getElementById('logoutBtn');
   var services = [];
 
   function fmt(n) { return Number(n || 0).toLocaleString('ar-IQ'); }
@@ -102,13 +103,39 @@
     el.className = 'msg ' + (ok ? 'ok' : 'err');
   }
 
+  // ===== بوابة الدخول =====
+  function openGate() {
+    if (gate) gate.hidden = false;
+    document.body.classList.add('locked');
+  }
+  function closeGate() {
+    if (gate) gate.hidden = true;
+    document.body.classList.remove('locked');
+  }
+
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.gate-tabs .tab'));
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      var which = t.getAttribute('data-tab');
+      tabs.forEach(function (x) {
+        var on = x === t;
+        x.classList.toggle('active', on);
+        x.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      if (loginForm) loginForm.hidden = which !== 'login';
+      if (regForm) regForm.hidden = which !== 'register';
+    });
+  });
+
   function currentSvc() {
+    if (!svcSelect) return null;
     var id = Number(svcSelect.value);
     for (var i = 0; i < services.length; i++) if (services[i].id === id) return services[i];
     return null;
   }
 
   function updateTotal() {
+    if (!totalEl || !svcHint) return;
     var s = currentSvc();
     if (!s) { totalEl.textContent = '٠'; svcHint.textContent = ''; return; }
     var q = Math.max(0, Math.floor(Number(qtyEl.value) || 0));
@@ -119,6 +146,7 @@
   }
 
   function renderOrders(list) {
+    if (!ordersBody) return;
     ordersBody.innerHTML = '';
     if (!list || !list.length) {
       var tr = document.createElement('tr');
@@ -138,18 +166,24 @@
 
   function loadAccount() {
     return api('/api/me').then(function (r) {
-      if (!r.ok) { setToken(''); authBox.hidden = false; panel.hidden = true; return; }
-      authBox.hidden = true; panel.hidden = false;
-      balEl.textContent = fmt(r.user.balance);
-      whoName.textContent = r.user.name || 'زبون';
-      whoEmail.textContent = r.user.email;
+      if (!r.ok) {
+        setToken('');
+        if (panel) panel.hidden = true;
+        openGate();
+        return;
+      }
+      closeGate();
+      if (panel) panel.hidden = false;
+      if (balEl) balEl.textContent = fmt(r.user.balance);
+      if (whoName) whoName.textContent = r.user.name || 'زبون';
+      if (whoEmail) whoEmail.textContent = r.user.email;
       return api('/api/orders').then(function (o) { renderOrders(o.orders || []); });
     });
   }
 
   function loadServices() {
     return api('/api/services').then(function (r) {
-      if (!r.ok) return;
+      if (!r.ok || !svcSelect) return;
       services = r.services || [];
       svcSelect.innerHTML = '';
       services.forEach(function (s) {
@@ -162,85 +196,92 @@
     });
   }
 
-  svcSelect.addEventListener('change', function () {
-    var s = currentSvc();
-    if (s) qtyEl.value = String(s.min);
-    updateTotal();
-  });
-  qtyEl.addEventListener('input', updateTotal);
+  if (svcSelect) {
+    svcSelect.addEventListener('change', function () {
+      var s = currentSvc();
+      if (s && qtyEl) qtyEl.value = String(s.min);
+      updateTotal();
+    });
+  }
+  if (qtyEl) qtyEl.addEventListener('input', updateTotal);
 
   // اختيار خدمة من جدول الأسعار
   document.addEventListener('click', function (e) {
     var a = e.target.closest ? e.target.closest('[data-svc]') : null;
-    if (!a) return;
+    if (!a || !svcSelect) return;
     var id = a.getAttribute('data-svc');
     if (svcSelect.querySelector('option[value="' + id + '"]')) {
       svcSelect.value = id;
       var s = currentSvc();
-      if (s) qtyEl.value = String(s.min);
+      if (s && qtyEl) qtyEl.value = String(s.min);
       updateTotal();
     }
   });
 
-  var loginForm = document.getElementById('loginForm');
-  var regForm = document.getElementById('regForm');
-  var orderForm = document.getElementById('orderForm');
-  var logoutBtn = document.getElementById('logoutBtn');
+  if (loginForm) {
+    loginForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = loginForm.elements;
+      showMsg(document.getElementById('loginMsg'), 'جاري الدخول...', true);
+      api('/api/login', { method: 'POST', body: { email: f.email.value, password: f.password.value } })
+        .then(function (r) {
+          if (!r.ok) { showMsg(document.getElementById('loginMsg'), r.error || 'فشل الدخول', false); return; }
+          setToken(r.token);
+          showMsg(document.getElementById('loginMsg'), '', true);
+          loginForm.reset();
+          loadAccount();
+        });
+    });
+  }
 
-  loginForm.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var f = loginForm.elements;
-    showMsg(document.getElementById('loginMsg'), 'جاري الدخول...', true);
-    api('/api/login', { method: 'POST', body: { email: f.email.value, password: f.password.value } })
-      .then(function (r) {
-        if (!r.ok) { showMsg(document.getElementById('loginMsg'), r.error || 'فشل الدخول', false); return; }
-        setToken(r.token);
-        showMsg(document.getElementById('loginMsg'), '', true);
-        loginForm.reset();
+  if (regForm) {
+    regForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = regForm.elements;
+      showMsg(document.getElementById('regMsg'), 'جاري إنشاء الحساب...', true);
+      api('/api/register', { method: 'POST', body: { name: f.name.value, email: f.email.value, password: f.password.value } })
+        .then(function (r) {
+          if (!r.ok) { showMsg(document.getElementById('regMsg'), r.error || 'فشل التسجيل', false); return; }
+          setToken(r.token);
+          showMsg(document.getElementById('regMsg'), '', true);
+          regForm.reset();
+          loadAccount();
+        });
+    });
+  }
+
+  if (logoutBtn) {
+    logoutBtn.addEventListener('click', function () {
+      api('/api/logout', { method: 'POST' }).then(function () {
+        setToken('');
+        if (panel) panel.hidden = true;
+        openGate();
+      });
+    });
+  }
+
+  if (orderForm) {
+    orderForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = orderForm.elements;
+      var msg = document.getElementById('orderMsg');
+      showMsg(msg, 'جاري تنفيذ الطلب...', true);
+      api('/api/orders', {
+        method: 'POST',
+        body: { service: Number(f.service.value), link: f.link.value, quantity: Number(f.quantity.value) }
+      }).then(function (r) {
+        if (!r.ok) {
+          showMsg(msg, r.error || 'فشل الطلب', false);
+          if (typeof r.balance === 'number' && balEl) balEl.textContent = fmt(r.balance);
+          return;
+        }
+        showMsg(msg, 'تم الطلب بنجاح — رقم الطلب ' + r.order.id, true);
+        if (balEl) balEl.textContent = fmt(r.balance);
+        orderForm.reset();
         loadAccount();
       });
-  });
-
-  regForm.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var f = regForm.elements;
-    showMsg(document.getElementById('regMsg'), 'جاري إنشاء الحساب...', true);
-    api('/api/register', { method: 'POST', body: { name: f.name.value, email: f.email.value, password: f.password.value } })
-      .then(function (r) {
-        if (!r.ok) { showMsg(document.getElementById('regMsg'), r.error || 'فشل التسجيل', false); return; }
-        setToken(r.token);
-        showMsg(document.getElementById('regMsg'), '', true);
-        regForm.reset();
-        loadAccount();
-      });
-  });
-
-  logoutBtn.addEventListener('click', function () {
-    api('/api/logout', { method: 'POST' }).then(function () {
-      setToken(''); authBox.hidden = false; panel.hidden = true;
     });
-  });
-
-  orderForm.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var f = orderForm.elements;
-    var msg = document.getElementById('orderMsg');
-    showMsg(msg, 'جاري تنفيذ الطلب...', true);
-    api('/api/orders', {
-      method: 'POST',
-      body: { service: Number(f.service.value), link: f.link.value, quantity: Number(f.quantity.value) }
-    }).then(function (r) {
-      if (!r.ok) {
-        showMsg(msg, r.error || 'فشل الطلب', false);
-        if (typeof r.balance === 'number') balEl.textContent = fmt(r.balance);
-        return;
-      }
-      showMsg(msg, 'تم الطلب بنجاح — رقم الطلب ' + r.order.id, true);
-      balEl.textContent = fmt(r.balance);
-      orderForm.reset();
-      loadAccount();
-    });
-  });
+  }
 
   loadServices().then(loadAccount);
 })();
