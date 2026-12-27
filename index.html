@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://*.workers.dev http://127.0.0.1:8787; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>خدمات انستغرام | عبدالله رياض الزبيدي — رشق متابعين</title>
 <meta name="description" content="خدمات انستغرام: رشق متابعين، لايكات، مشاهدات وتعليقات. موقع عبدالله رياض الزبيدي — مبرمج حاسبات وهواتف ذكية.">
@@ -70,6 +70,8 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>من نحن</a></li>
       <li><a href="#dev" data-route="dev">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg>المطور</a></li>
+      <li><a href="#account" data-route="account">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>حسابي</a></li>
       <li><a href="#contact" data-route="contact">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>تواصل ويّه</a></li>
     </ul>
@@ -142,67 +144,67 @@
           <td>متابعين انستغرام عراقيين حقيقيين</td>
           <td>١٠٠٠ متابع</td>
           <td class="price">١٠٬٠٠٠ <small>د.ع</small></td>
-          <td><a class="btn primary sm" href="https://t.me/aboodriad?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AE%D8%AF%D9%85%D8%A9%3A%20%D9%85%D8%AA%D8%A7%D8%A8%D8%B9%D9%8A%D9%86%20%D8%A7%D9%86%D8%B3%D8%AA%D8%BA%D8%B1%D8%A7%D9%85%20%D8%B9%D8%B1%D8%A7%D9%82%D9%8A%D9%8A%D9%86%20%D8%AD%D9%82%D9%8A%D9%82%D9%8A%D9%8A%D9%86%20-%201000%20%D9%85%D8%AA%D8%A7%D8%A8%D8%B9" target="_blank" rel="noopener">اطلب</a></td>
+          <td><a class="btn primary sm" href="#account" data-route="account" data-svc="566">اطلب</a></td>
         </tr>
         <tr>
-          <td>متابعين انستغرام خليجيين وعرب حقيقيين</td>
+          <td>متابعين انستغرام خليجيين وعرب</td>
           <td>١٠٠٠ متابع</td>
           <td class="price">٨٬٠٠٠ <small>د.ع</small></td>
-          <td><a class="btn primary sm" href="https://t.me/aboodriad?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AE%D8%AF%D9%85%D8%A9%3A%20%D9%85%D8%AA%D8%A7%D8%A8%D8%B9%D9%8A%D9%86%20%D8%A7%D9%86%D8%B3%D8%AA%D8%BA%D8%B1%D8%A7%D9%85%20%D8%AE%D9%84%D9%8A%D8%AC%D9%8A%D9%8A%D9%86%20%D9%88%D8%B9%D8%B1%D8%A8%20%D8%AD%D9%82%D9%8A%D9%82%D9%8A%D9%8A%D9%86%20-%201000%20%D9%85%D8%AA%D8%A7%D8%A8%D8%B9" target="_blank" rel="noopener">اطلب</a></td>
+          <td><a class="btn primary sm" href="#account" data-route="account" data-svc="956">اطلب</a></td>
         </tr>
         <tr>
           <td>متابعين انستغرام جودة عالية</td>
           <td>١٠٠٠ متابع</td>
           <td class="price">١١٬٠٠٠ <small>د.ع</small></td>
-          <td><a class="btn primary sm" href="https://t.me/aboodriad?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AE%D8%AF%D9%85%D8%A9%3A%20%D9%85%D8%AA%D8%A7%D8%A8%D8%B9%D9%8A%D9%86%20%D8%A7%D9%86%D8%B3%D8%AA%D8%BA%D8%B1%D8%A7%D9%85%20%D8%AC%D9%88%D8%AF%D8%A9%20%D8%B9%D8%A7%D9%84%D9%8A%D8%A9%20-%201000%20%D9%85%D8%AA%D8%A7%D8%A8%D8%B9" target="_blank" rel="noopener">اطلب</a></td>
+          <td><a class="btn primary sm" href="#account" data-route="account" data-svc="1035">اطلب</a></td>
         </tr>
         <tr>
-          <td>متابعين انستغرام مؤقتين (نزول سريع)</td>
+          <td>متابعين انستغرام مؤقتين</td>
           <td>١٠٠٠ متابع</td>
           <td class="price">١٬٠٠٠ <small>د.ع</small></td>
-          <td><a class="btn primary sm" href="https://t.me/aboodriad?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AE%D8%AF%D9%85%D8%A9%3A%20%D9%85%D8%AA%D8%A7%D8%A8%D8%B9%D9%8A%D9%86%20%D8%A7%D9%86%D8%B3%D8%AA%D8%BA%D8%B1%D8%A7%D9%85%20%D9%85%D8%A4%D9%82%D8%AA%D9%8A%D9%86%20-%201000%20%D9%85%D8%AA%D8%A7%D8%A8%D8%B9" target="_blank" rel="noopener">اطلب</a></td>
+          <td><a class="btn primary sm" href="#account" data-route="account" data-svc="1034">اطلب</a></td>
         </tr>
         <tr>
           <td>لايكات انستغرام عراقية حقيقية</td>
           <td>١٠٠٠ لايك</td>
           <td class="price">٤٬٠٠٠ <small>د.ع</small></td>
-          <td><a class="btn primary sm" href="https://t.me/aboodriad?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AE%D8%AF%D9%85%D8%A9%3A%20%D9%84%D8%A7%D9%8A%D9%83%D8%A7%D8%AA%20%D8%A7%D9%86%D8%B3%D8%AA%D8%BA%D8%B1%D8%A7%D9%85%20%D8%B9%D8%B1%D8%A7%D9%82%D9%8A%D8%A9%20%D8%AD%D9%82%D9%8A%D9%82%D9%8A%D8%A9%20-%201000%20%D9%84%D8%A7%D9%8A%D9%83" target="_blank" rel="noopener">اطلب</a></td>
+          <td><a class="btn primary sm" href="#account" data-route="account" data-svc="419">اطلب</a></td>
         </tr>
         <tr>
           <td>لايكات انستغرام اقتصادية</td>
           <td>١٠٠٠ لايك</td>
           <td class="price">٥٠٠ <small>د.ع</small></td>
-          <td><a class="btn primary sm" href="https://t.me/aboodriad?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AE%D8%AF%D9%85%D8%A9%3A%20%D9%84%D8%A7%D9%8A%D9%83%D8%A7%D8%AA%20%D8%A7%D9%86%D8%B3%D8%AA%D8%BA%D8%B1%D8%A7%D9%85%20%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF%D9%8A%D8%A9%20-%201000%20%D9%84%D8%A7%D9%8A%D9%83" target="_blank" rel="noopener">اطلب</a></td>
+          <td><a class="btn primary sm" href="#account" data-route="account" data-svc="1011">اطلب</a></td>
         </tr>
         <tr>
           <td>مشاهدات ريلز انستغرام</td>
           <td>١٠٬٠٠٠ مشاهدة</td>
           <td class="price">٥٠٠ <small>د.ع</small></td>
-          <td><a class="btn primary sm" href="https://t.me/aboodriad?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AE%D8%AF%D9%85%D8%A9%3A%20%D9%85%D8%B4%D8%A7%D9%87%D8%AF%D8%A7%D8%AA%20%D8%B1%D9%8A%D9%84%D8%B2%20%D8%A7%D9%86%D8%B3%D8%AA%D8%BA%D8%B1%D8%A7%D9%85%20-%2010000%20%D9%85%D8%B4%D8%A7%D9%87%D8%AF%D8%A9" target="_blank" rel="noopener">اطلب</a></td>
+          <td><a class="btn primary sm" href="#account" data-route="account" data-svc="1032">اطلب</a></td>
         </tr>
         <tr>
           <td>مشاهدات ستوري انستغرام</td>
           <td>١٠٠٠ مشاهدة</td>
           <td class="price">٥٠٠ <small>د.ع</small></td>
-          <td><a class="btn primary sm" href="https://t.me/aboodriad?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AE%D8%AF%D9%85%D8%A9%3A%20%D9%85%D8%B4%D8%A7%D9%87%D8%AF%D8%A7%D8%AA%20%D8%B3%D8%AA%D9%88%D8%B1%D9%8A%20%D8%A7%D9%86%D8%B3%D8%AA%D8%BA%D8%B1%D8%A7%D9%85%20-%201000%20%D9%85%D8%B4%D8%A7%D9%87%D8%AF%D8%A9" target="_blank" rel="noopener">اطلب</a></td>
+          <td><a class="btn primary sm" href="#account" data-route="account" data-svc="642">اطلب</a></td>
         </tr>
         <tr>
-          <td>مشاركات (دعم الاكسبلور)</td>
+          <td>مشاركات انستغرام (اكسبلور)</td>
           <td>١٠٬٠٠٠ مشاركة</td>
           <td class="price">٥٠٠ <small>د.ع</small></td>
-          <td><a class="btn primary sm" href="https://t.me/aboodriad?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AE%D8%AF%D9%85%D8%A9%3A%20%D9%85%D8%B4%D8%A7%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%86%D8%B3%D8%AA%D8%BA%D8%B1%D8%A7%D9%85%20%D8%AF%D8%B9%D9%85%20%D8%A7%D9%84%D8%A7%D9%83%D8%B3%D8%A8%D9%84%D9%88%D8%B1%20-%2010000%20%D9%85%D8%B4%D8%A7%D8%B1%D9%83%D8%A9" target="_blank" rel="noopener">اطلب</a></td>
+          <td><a class="btn primary sm" href="#account" data-route="account" data-svc="1033">اطلب</a></td>
         </tr>
         <tr>
-          <td>ريبوست (إعادة نشر)</td>
+          <td>ريبوست انستغرام (إعادة نشر)</td>
           <td>١٠٠٠ ريبوست</td>
           <td class="price">٢٬٠٠٠ <small>د.ع</small></td>
-          <td><a class="btn primary sm" href="https://t.me/aboodriad?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AE%D8%AF%D9%85%D8%A9%3A%20%D8%B1%D9%8A%D8%A8%D9%88%D8%B3%D8%AA%20%D8%A7%D9%86%D8%B3%D8%AA%D8%BA%D8%B1%D8%A7%D9%85%20-%201000%20%D8%B1%D9%8A%D8%A8%D9%88%D8%B3%D8%AA" target="_blank" rel="noopener">اطلب</a></td>
+          <td><a class="btn primary sm" href="#account" data-route="account" data-svc="863">اطلب</a></td>
         </tr>
         <tr>
-          <td>لايكات على تعليق</td>
+          <td>لايكات على تعليق انستغرام</td>
           <td>١٠٠٠ لايك</td>
           <td class="price">٥٬٠٠٠ <small>د.ع</small></td>
-          <td><a class="btn primary sm" href="https://t.me/aboodriad?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AE%D8%AF%D9%85%D8%A9%3A%20%D9%84%D8%A7%D9%8A%D9%83%D8%A7%D8%AA%20%D8%B9%D9%84%D9%89%20%D8%AA%D8%B9%D9%84%D9%8A%D9%82%20%D8%A7%D9%86%D8%B3%D8%AA%D8%BA%D8%B1%D8%A7%D9%85%20-%201000%20%D9%84%D8%A7%D9%8A%D9%83" target="_blank" rel="noopener">اطلب</a></td>
+          <td><a class="btn primary sm" href="#account" data-route="account" data-svc="929">اطلب</a></td>
         </tr>
         </tbody>
       </table>
@@ -262,6 +264,85 @@
           <li><span>تاريخ إنشاء الموقع</span> ٢٧ كانون الأول ٢٠٢٦</li>
           <li><span>الدومين</span> <bdi dir="ltr">abdullahriyadh.com</bdi></li>
         </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== حسابي ===== -->
+  <section id="account" class="page" data-page="account" hidden>
+    <header class="page-head">
+      <span class="eyebrow">حسابي</span>
+      <h2>حسابك ورصيدك</h2>
+      <p class="sub">سجّل دخول، اشحن رصيدك بالدينار، واطلب خدمتك</p>
+    </header>
+
+    <!-- تسجيل / دخول -->
+    <div id="authBox" class="auth-grid">
+      <form class="card form" id="loginForm" novalidate>
+        <h3>تسجيل دخول</h3>
+        <label>البريد الإلكتروني
+          <input type="email" name="email" required autocomplete="email" dir="ltr" placeholder="you@example.com">
+        </label>
+        <label>كلمة المرور
+          <input type="password" name="password" required minlength="6" autocomplete="current-password" dir="ltr">
+        </label>
+        <button class="btn primary" type="submit">دخول</button>
+        <p class="msg" id="loginMsg" role="status"></p>
+      </form>
+
+      <form class="card form" id="regForm" novalidate>
+        <h3>حساب جديد</h3>
+        <label>الاسم
+          <input type="text" name="name" maxlength="60" autocomplete="name" placeholder="اسمك">
+        </label>
+        <label>البريد الإلكتروني
+          <input type="email" name="email" required autocomplete="email" dir="ltr" placeholder="you@example.com">
+        </label>
+        <label>كلمة المرور
+          <input type="password" name="password" required minlength="6" autocomplete="new-password" dir="ltr" placeholder="٦ أحرف أو أكثر">
+        </label>
+        <button class="btn primary" type="submit">إنشاء الحساب</button>
+        <p class="msg" id="regMsg" role="status"></p>
+      </form>
+    </div>
+
+    <!-- لوحة الحساب -->
+    <div id="panel" hidden>
+      <div class="balance-card">
+        <div>
+          <span class="lbl">رصيدك الحالي</span>
+          <strong id="bal">٠</strong> <small>د.ع</small>
+        </div>
+        <div class="who">
+          <span id="whoName"></span>
+          <small id="whoEmail" dir="ltr"></small>
+          <button class="btn ghost sm" id="logoutBtn" type="button">خروج</button>
+        </div>
+      </div>
+
+      <form class="card form order-form" id="orderForm" novalidate>
+        <h3>اطلب خدمة</h3>
+        <label>الخدمة
+          <select name="service" id="svcSelect" required></select>
+        </label>
+        <label>رابط الحساب أو المنشور
+          <input type="url" name="link" required dir="ltr" placeholder="https://www.instagram.com/username">
+        </label>
+        <label>الكمية
+          <input type="number" name="quantity" id="qty" required min="1" step="1">
+        </label>
+        <p class="hint" id="svcHint"></p>
+        <p class="total">المبلغ المطلوب: <strong id="total">٠</strong> د.ع</p>
+        <button class="btn primary" type="submit">تأكيد الطلب</button>
+        <p class="msg" id="orderMsg" role="status"></p>
+      </form>
+
+      <h3 class="sub-head">طلباتي</h3>
+      <div class="table-wrap">
+        <table class="price-table orders-table">
+          <thead><tr><th>#</th><th>الخدمة</th><th>الكمية</th><th>المبلغ</th><th>الحالة</th></tr></thead>
+          <tbody id="ordersBody"></tbody>
+        </table>
       </div>
     </div>
   </section>
