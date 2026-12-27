@@ -178,82 +178,87 @@
       <table class="price-table">
         <caption>الأسعار بالدينار العراقي — تحديث مباشر من مزوّد الخدمة</caption>
         <thead>
-          <tr><th>الخدمة</th><th>الكمية</th><th>السعر</th><th>الطلب</th></tr>
+          <tr><th>الخدمة</th><th>الكمية</th><th>السعر</th></tr>
         </thead>
         <tbody>
-        <tr>
+        <tr data-svc="566">
           <td>متابعين انستغرام عراقيين حقيقيين</td>
           <td>١٠٠٠ متابع</td>
           <td class="price">١٠٬٠٠٠ <small>د.ع</small></td>
-          <td><a class="btn primary sm" href="#account" data-route="account" data-svc="566">اطلب</a></td>
         </tr>
-        <tr>
+        <tr data-svc="956">
           <td>متابعين انستغرام خليجيين وعرب</td>
           <td>١٠٠٠ متابع</td>
           <td class="price">٨٬٠٠٠ <small>د.ع</small></td>
-          <td><a class="btn primary sm" href="#account" data-route="account" data-svc="956">اطلب</a></td>
         </tr>
-        <tr>
+        <tr data-svc="1035">
           <td>متابعين انستغرام جودة عالية</td>
           <td>١٠٠٠ متابع</td>
           <td class="price">١١٬٠٠٠ <small>د.ع</small></td>
-          <td><a class="btn primary sm" href="#account" data-route="account" data-svc="1035">اطلب</a></td>
         </tr>
-        <tr>
+        <tr data-svc="1034">
           <td>متابعين انستغرام مؤقتين</td>
           <td>١٠٠٠ متابع</td>
           <td class="price">١٬٠٠٠ <small>د.ع</small></td>
-          <td><a class="btn primary sm" href="#account" data-route="account" data-svc="1034">اطلب</a></td>
         </tr>
-        <tr>
+        <tr data-svc="419">
           <td>لايكات انستغرام عراقية حقيقية</td>
           <td>١٠٠٠ لايك</td>
           <td class="price">٤٬٠٠٠ <small>د.ع</small></td>
-          <td><a class="btn primary sm" href="#account" data-route="account" data-svc="419">اطلب</a></td>
         </tr>
-        <tr>
+        <tr data-svc="1011">
           <td>لايكات انستغرام اقتصادية</td>
           <td>١٠٠٠ لايك</td>
           <td class="price">٥٠٠ <small>د.ع</small></td>
-          <td><a class="btn primary sm" href="#account" data-route="account" data-svc="1011">اطلب</a></td>
         </tr>
-        <tr>
+        <tr data-svc="1032">
           <td>مشاهدات ريلز انستغرام</td>
           <td>١٠٬٠٠٠ مشاهدة</td>
           <td class="price">٥٠٠ <small>د.ع</small></td>
-          <td><a class="btn primary sm" href="#account" data-route="account" data-svc="1032">اطلب</a></td>
         </tr>
-        <tr>
+        <tr data-svc="642">
           <td>مشاهدات ستوري انستغرام</td>
           <td>١٠٠٠ مشاهدة</td>
           <td class="price">٥٠٠ <small>د.ع</small></td>
-          <td><a class="btn primary sm" href="#account" data-route="account" data-svc="642">اطلب</a></td>
         </tr>
-        <tr>
+        <tr data-svc="1033">
           <td>مشاركات انستغرام (اكسبلور)</td>
           <td>١٠٬٠٠٠ مشاركة</td>
           <td class="price">٥٠٠ <small>د.ع</small></td>
-          <td><a class="btn primary sm" href="#account" data-route="account" data-svc="1033">اطلب</a></td>
         </tr>
-        <tr>
+        <tr data-svc="863">
           <td>ريبوست انستغرام (إعادة نشر)</td>
           <td>١٠٠٠ ريبوست</td>
           <td class="price">٢٬٠٠٠ <small>د.ع</small></td>
-          <td><a class="btn primary sm" href="#account" data-route="account" data-svc="863">اطلب</a></td>
         </tr>
-        <tr>
+        <tr data-svc="929">
           <td>لايكات على تعليق انستغرام</td>
           <td>١٠٠٠ لايك</td>
           <td class="price">٥٬٠٠٠ <small>د.ع</small></td>
-          <td><a class="btn primary sm" href="#account" data-route="account" data-svc="929">اطلب</a></td>
         </tr>
         </tbody>
       </table>
     </div>
     <div class="callout">
-      <p>الطلب يصير من حسابك مباشرة — رصيدك ينخصم تلقائياً.</p>
-      <a class="btn primary" href="#account" data-route="account">اطلب هسه</a>
+      <p>اختر الخدمة من الجدول أو من القائمة، حدّد الكمية وحط رابط حسابك — رصيدك ينخصم تلقائياً.</p>
     </div>
+
+    <form class="card form order-form" id="orderForm" novalidate>
+      <h3>اطلب خدمة</h3>
+      <label>الخدمة
+        <select name="service" id="svcSelect" required></select>
+      </label>
+      <label>رابط الحساب أو المنشور
+        <input type="url" name="link" required dir="ltr" placeholder="https://www.instagram.com/username">
+      </label>
+      <label>الكمية
+        <input type="number" name="quantity" id="qty" required min="1" step="1">
+      </label>
+      <p class="hint" id="svcHint"></p>
+      <p class="total">المبلغ المطلوب: <strong id="total">٠</strong> د.ع <small class="fee-note">(يشمل عمولة خدمة ١٬٠٠٠ د.ع)</small></p>
+      <button class="btn primary" type="submit">تأكيد الطلب</button>
+      <p class="msg" id="orderMsg" role="status"></p>
+    </form>
   </section>
 
   <!-- ===== من نحن ===== -->
@@ -307,22 +312,11 @@
         </div>
       </div>
 
-      <form class="card form order-form" id="orderForm" novalidate>
-        <h3>اطلب خدمة</h3>
-        <label>الخدمة
-          <select name="service" id="svcSelect" required></select>
-        </label>
-        <label>رابط الحساب أو المنشور
-          <input type="url" name="link" required dir="ltr" placeholder="https://www.instagram.com/username">
-        </label>
-        <label>الكمية
-          <input type="number" name="quantity" id="qty" required min="1" step="1">
-        </label>
-        <p class="hint" id="svcHint"></p>
-        <p class="total">المبلغ المطلوب: <strong id="total">٠</strong> د.ع <small class="fee-note">(يشمل عمولة خدمة ١٬٠٠٠ د.ع)</small></p>
-        <button class="btn primary" type="submit">تأكيد الطلب</button>
-        <p class="msg" id="orderMsg" role="status"></p>
-      </form>
+
+      <div class="callout">
+        <p>تريد تطلب خدمة؟ روح لقسم الخدمات.</p>
+        <a class="btn primary" href="#services" data-route="services">الخدمات</a>
+      </div>
 
       <h3 class="sub-head">طلباتي</h3>
       <div class="table-wrap">
