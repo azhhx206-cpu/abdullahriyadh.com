@@ -272,3 +272,6 @@ footer{border-top:1px solid var(--line); padding-block:26px; color:var(--muted);
 
 .fee-note{display:block; color:var(--muted); font-size:13px; margin-top:4px}
 .orders-table .btn.sm{min-height:34px; padding:4px 14px; font-size:13.5px}
+
+.price-table tbody tr[data-svc]{cursor:pointer}
+.price-table tbody tr.picked{background:rgba(34,211,238,.12); box-shadow:inset 3px 0 0 var(--accent2)}
