@@ -181,3 +181,16 @@ footer{border-top:1px solid var(--line); padding-block:26px; color:var(--muted);
   .hero-glow{width:340px; height:340px; inset-inline-end:-140px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important; animation:none!important; scroll-behavior:auto}}
+
+/* ===== Price table ===== */
+.table-wrap{overflow-x:auto; margin-top:26px; border:1px solid var(--line); border-radius:var(--radius); background:linear-gradient(180deg,var(--card),var(--card2))}
+.price-table{width:100%; border-collapse:collapse; min-width:560px}
+.price-table caption{caption-side:top; text-align:start; padding:16px 20px 4px; color:var(--muted); font-size:14px}
+.price-table th,.price-table td{padding:14px 18px; text-align:start; border-bottom:1px solid var(--line); font-size:15.5px}
+.price-table thead th{color:var(--accent); font-size:14px; font-weight:700; background:rgba(56,189,248,.06)}
+.price-table tbody tr:last-child td{border-bottom:0}
+.price-table tbody tr:hover{background:rgba(56,189,248,.05)}
+.price-table td:first-child{color:#dbe7fb; font-weight:600}
+.price-table .price{color:var(--accent); font-weight:800; white-space:nowrap}
+.price-table .price small{color:var(--muted); font-weight:400; font-size:12.5px}
+.btn.sm{min-height:38px; padding:6px 18px; font-size:14.5px; border-radius:11px}
