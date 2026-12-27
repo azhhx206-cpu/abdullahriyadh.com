@@ -346,5 +346,69 @@
     });
   }
 
+  // ===== طرق الدفع: نسخ رقم البطاقة =====
+  var copyBtn = document.getElementById('copyCard');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () {
+      var num = (document.getElementById('payCard') || {}).textContent || '';
+      var done = function () { copyBtn.textContent = 'تم النسخ'; setTimeout(function () { copyBtn.textContent = 'نسخ الرقم'; }, 1800); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(num.trim()).then(done, function () {});
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = num.trim(); document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+    });
+  }
+
+  // ===== طرق الدفع: إرسال الحوالة =====
+  var payForm = document.getElementById('payForm');
+  function readImage(file) {
+    return new Promise(function (resolve, reject) {
+      if (!file) return reject(new Error('no file'));
+      if (file.size > 3 * 1024 * 1024) return reject(new Error('big'));
+      var fr = new FileReader();
+      fr.onload = function () {
+        var img = new Image();
+        img.onload = function () {
+          var max = 900, w = img.width, h = img.height;
+          if (w > max || h > max) { var k = Math.min(max / w, max / h); w = Math.round(w * k); h = Math.round(h * k); }
+          var c = document.createElement('canvas'); c.width = w; c.height = h;
+          c.getContext('2d').drawImage(img, 0, 0, w, h);
+          resolve(c.toDataURL('image/jpeg', 0.72));
+        };
+        img.onerror = function () { reject(new Error('bad')); };
+        img.src = fr.result;
+      };
+      fr.onerror = function () { reject(new Error('read')); };
+      fr.readAsDataURL(file);
+    });
+  }
+
+  if (payForm) {
+    payForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = payForm.elements;
+      var msg = document.getElementById('payMsg');
+      var file = f.image.files && f.image.files[0];
+      if (!file) { showMsg(msg, 'ارفع صورة التحويل', false); return; }
+      showMsg(msg, 'جاري إرسال الحوالة...', true);
+      readImage(file).then(function (dataUrl) {
+        return api('/api/pay-request', {
+          method: 'POST',
+          body: { ref: f.ref.value, account: f.account.value, amount: Number(f.amount.value), image: dataUrl }
+        });
+      }).then(function (r) {
+        if (!r.ok) { showMsg(msg, r.error || 'فشل الإرسال', false); return; }
+        showMsg(msg, r.message || 'وصلت الحوالة', true);
+        payForm.reset();
+      }).catch(function () {
+        showMsg(msg, 'الصورة كبيرة أو غير صالحة — اختر صورة أصغر', false);
+      });
+    });
+  }
+
   loadServices().then(loadAccount);
 })();
