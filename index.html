@@ -115,6 +115,8 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>طلباتي</a></li>
       <li><a href="#topup" data-route="topup">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M2.5 10h19M12 13v3M10.5 14.5h3"/></svg>شحن رصيد</a></li>
+      <li><a href="#pay" data-route="pay">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 9h4M7 13h10M7 17h6"/></svg>طرق الدفع</a></li>
     </ul>
   </nav>
 
@@ -371,6 +373,53 @@
       <button class="btn primary" type="submit">دز طلب الشحن</button>
       <p class="msg" id="topupMsg" role="status"></p>
     </form>
+  </section>
+
+  <!-- ===== طرق الدفع ===== -->
+  <section id="pay" class="page" data-page="pay" hidden>
+    <header class="page-head">
+      <span class="eyebrow">طرق الدفع</span>
+      <h2>شحن الرصيد عبر سوبر كي</h2>
+      <p class="sub">الدفع متوفر فقط من خلال تطبيق سوبر كي</p>
+    </header>
+
+    <div class="pay-grid">
+      <div class="card pay-card">
+        <h3>١ — حوّل المبلغ</h3>
+        <p class="pay-text">حوّل المبلغ على الباركود أو على رقم البطاقة:</p>
+        <div class="pay-num">
+          <span class="lbl">رقم البطاقة</span>
+          <strong id="payCard">2884907540</strong>
+          <button class="btn ghost sm" type="button" id="copyCard">نسخ الرقم</button>
+        </div>
+        <div class="qr-box">
+          <img src="superkey-qr.png" alt="باركود سوبر كي للتحويل" width="260" height="260" loading="lazy">
+          <span class="qr-cap">امسح الباركود من تطبيق سوبر كي</span>
+        </div>
+      </div>
+
+      <div class="card pay-card">
+        <h3>٢ — أرسل تفاصيل الحوالة</h3>
+        <p class="pay-text">بعد التحويل، اكتب رقم الحوالة واسم حسابك داخل سوبر كي وارفع صورة التحويل، وبعدها اضغط إرسال إلى الوكيل.</p>
+        <form class="form" id="payForm" novalidate>
+          <label>رقم الحوالة
+            <input type="text" name="ref" maxlength="60" required placeholder="مثلاً 123456789">
+          </label>
+          <label>اسم حسابك داخل سوبر كي
+            <input type="text" name="account" maxlength="60" required placeholder="الاسم الظاهر بالتطبيق">
+          </label>
+          <label>المبلغ المحوّل (د.ع)
+            <input type="number" name="amount" min="1000" step="1000" required placeholder="مثلاً ١٠٠٠٠">
+          </label>
+          <label>صورة التحويل
+            <input type="file" name="image" accept="image/*" required>
+          </label>
+          <button class="btn primary" type="submit">إرسال إلى الوكيل</button>
+          <p class="msg" id="payMsg" role="status"></p>
+        </form>
+        <p class="pay-note">سيتم شحن حسابك خلال ٢٥ دقيقة إلى ساعة.</p>
+      </div>
+    </div>
   </section>
 
   <footer>
