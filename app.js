@@ -9,17 +9,18 @@
 
   var pages = Array.prototype.slice.call(document.querySelectorAll('[data-page]'));
   var links = Array.prototype.slice.call(document.querySelectorAll('[data-route]'));
-  var titles = {
-    home: 'خدماتك | خدمات انستغرام — رشق متابعين',
-    services: 'الخدمات والأسعار | خدماتك',
-    about: 'من نحن | خدماتك',
-    account: 'حسابي | خدماتك',
-    orders: 'طلباتي | خدماتك',
-    topup: 'شحن رصيد | خدماتك'
-  };
+  var TITLE = 'خدماتك | خدمات انستغرام — رشق متابعين';
+  var current = 'home';
+
+  // الرابط يبقى الدومين بس — بلا أسماء صفحات ولا #hash
+  function cleanUrl() {
+    try {
+      if (location.hash || location.search) history.replaceState(null, '', location.pathname);
+    } catch (e) {}
+  }
 
   function route() {
-    var id = (location.hash || '#home').replace('#', '');
+    var id = current;
     if (!document.querySelector('[data-page="' + id + '"]')) id = 'home';
     pages.forEach(function (p) { p.hidden = p.getAttribute('data-page') !== id; });
     links.forEach(function (a) {
@@ -28,9 +29,15 @@
       a.classList.toggle('active', on);
       if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
-    document.title = titles[id] || titles.home;
+    document.title = TITLE;
+    cleanUrl();
     window.scrollTo(0, 0);
     closeMenu();
+  }
+
+  function go(id) {
+    current = id;
+    route();
   }
 
   // ===== mobile menu =====
@@ -58,7 +65,14 @@
   if (overlay) overlay.addEventListener('click', closeMenu);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
 
-  window.addEventListener('hashchange', route);
+  // التنقّل داخلي: نمنع تغيير الرابط ونبدّل الصفحة بالكود
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[data-route]') : null;
+    if (!a) return;
+    e.preventDefault();
+    go(a.getAttribute('data-route'));
+  });
+
   route();
 
   // ===== الحساب والرصيد =====
