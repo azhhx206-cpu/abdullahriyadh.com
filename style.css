@@ -354,3 +354,14 @@ footer{margin-top:34px;padding-top:20px;border-top:1px solid var(--line);text-al
 .dev-loc{display:flex;align-items:center;gap:6px;margin:6px 0 0;color:var(--muted);font-size:.84rem}
 .dev-loc svg{width:15px;height:15px;flex:none;fill:none;stroke:var(--accent);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:520px){.dev-photo{width:64px;height:64px}}
+
+/* ===== بطاقة المطوّر: تنسيق أنيق ===== */
+.dev-card{padding:26px 24px}
+.dev-head{gap:18px;align-items:center;margin-bottom:18px}
+.dev-photo{width:84px;height:84px;border:2px solid rgba(45,212,191,.6);
+  box-shadow:0 10px 26px rgba(45,212,191,.3),0 0 0 5px rgba(45,212,191,.08)}
+.dev-head .eyebrow{margin-bottom:2px}
+.dev-head h3{font-size:1.28rem;font-weight:900;letter-spacing:.2px;margin:0 0 6px;
+  background:linear-gradient(120deg,#e8eef7,#a5f3fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dev-note{font-size:.9rem}
+@media(max-width:520px){.dev-photo{width:70px;height:70px}.dev-head h3{font-size:1.12rem}}
