@@ -81,14 +81,12 @@
   var balEl = document.getElementById('bal');
   var bal2 = document.getElementById('bal2');
   var ordersBody2 = document.getElementById('ordersBody2');
-  var topupForm = document.getElementById('topupForm');
   var whoName = document.getElementById('whoName');
   var whoEmail = document.getElementById('whoEmail');
   var svcSelect = document.getElementById('svcSelect');
   var qtyEl = document.getElementById('qty');
   var svcHint = document.getElementById('svcHint');
   var totalEl = document.getElementById('total');
-  var ordersBody = document.getElementById('ordersBody');
   var loginForm = document.getElementById('loginForm');
   var regForm = document.getElementById('regForm');
   var orderForm = document.getElementById('orderForm');
@@ -165,7 +163,7 @@
 
   function renderOrders(list) {
     var labels = { sent: 'مرسل', pending: 'قيد الانتظار', failed: 'فشل (رجع المبلغ)', cancelled: 'ملغى (رجع المبلغ)' };
-    [ordersBody, ordersBody2].forEach(function (body) {
+    [ordersBody2].forEach(function (body) {
       if (!body) return;
       body.innerHTML = '';
       if (!list || !list.length) {
@@ -330,21 +328,6 @@
       loadAccount();
     });
   });
-
-  if (topupForm) {
-    topupForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var f = topupForm.elements;
-      var msg = document.getElementById('topupMsg');
-      showMsg(msg, 'جاري إرسال الطلب...', true);
-      api('/api/topup-request', { method: 'POST', body: { amount: Number(f.amount.value), note: f.note.value } })
-        .then(function (r) {
-          if (!r.ok) { showMsg(msg, r.error || 'فشل الإرسال', false); return; }
-          showMsg(msg, r.message || 'وصل طلب الشحن', true);
-          topupForm.reset();
-        });
-    });
-  }
 
   // ===== طرق الدفع: نسخ رقم البطاقة =====
   var copyBtn = document.getElementById('copyCard');
