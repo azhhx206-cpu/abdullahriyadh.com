@@ -305,3 +305,17 @@ footer{margin-top:34px;padding-top:20px;border-top:1px solid var(--line);text-al
 @media (prefers-reduced-motion:reduce){
   .orb,.grid-lines,.shine,.maint-ico{animation:none}
 }
+
+/* ===== اطلب خدمة (نموذج موسّع) ===== */
+.order-hero{max-width:760px;margin-inline:auto;padding:26px 24px}
+.order-grid{display:grid;gap:14px}
+@media(min-width:720px){.order-grid{grid-template-columns:1fr 1fr}.order-grid label:nth-child(2){grid-column:1/-1}}
+.total-box{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between;
+  padding:14px 18px;border-radius:16px;background:rgba(45,212,191,.08);border:1px solid rgba(45,212,191,.25);margin:6px 0 4px}
+.total-box span{color:var(--muted);font-size:.9rem}
+.total-box strong{font-size:1.5rem;font-weight:900;color:var(--accent)}
+.total-box .fee-note{flex-basis:100%;color:var(--muted);font-size:.78rem}
+.btn.big{padding:14px 22px;font-size:1.02rem;font-weight:800}
+.side-out{display:block;width:100%;margin-top:8px;padding:10px;border-radius:12px;cursor:pointer;
+  background:transparent;border:1px solid var(--line);color:var(--muted);font:inherit;font-size:.86rem;transition:.2s}
+.side-out:hover{border-color:var(--bad);color:var(--bad)}
