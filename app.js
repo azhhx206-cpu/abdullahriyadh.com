@@ -203,6 +203,13 @@
       }
       closeGate();
       if (panel) panel.hidden = false;
+      var prev = Number(localStorage.getItem('khadamatak_bal') || 'NaN');
+      if (!isNaN(prev) && r.user.balance > prev) {
+        notify('تم شحن رصيدك 💰', 'أُضيف ' + fmt(r.user.balance - prev) + ' د.ع — رصيدك هسه ' + fmt(r.user.balance) + ' د.ع', 'ok');
+      } else if (!isNaN(prev) && r.user.balance < prev) {
+        notify('انخصم من رصيدك', 'رصيدك هسه ' + fmt(r.user.balance) + ' د.ع', 'warn');
+      }
+      try { localStorage.setItem('khadamatak_bal', String(r.user.balance)); } catch (e) {}
       if (balEl) balEl.textContent = fmt(r.user.balance);
       if (bal2) bal2.textContent = fmt(r.user.balance);
       if (whoName) whoName.textContent = r.user.name || 'زبون';
@@ -305,10 +312,12 @@
       }).then(function (r) {
         if (!r.ok) {
           showMsg(msg, r.error || 'فشل الطلب', false);
+          notify('تعذّر تنفيذ الطلب', r.error || 'حاول مرة ثانية', 'err');
           if (typeof r.balance === 'number' && balEl) balEl.textContent = fmt(r.balance);
           return;
         }
         showMsg(msg, 'تم الطلب بنجاح — رقم الطلب ' + r.order.id, true);
+        notify('تم إرسال طلبك ✅', r.order.service + ' — كمية ' + fmt(r.order.quantity) + ' · رقم الطلب #' + r.order.id, 'ok');
         if (balEl) balEl.textContent = fmt(r.balance);
         orderForm.reset();
         loadAccount();
@@ -323,6 +332,7 @@
     b.disabled = true;
     api('/api/orders/' + b.getAttribute('data-cancel') + '/cancel', { method: 'POST' }).then(function (r) {
       if (!r.ok) { b.disabled = false; alert(r.error || 'فشل الإلغاء'); return; }
+      notify('تم إلغاء الطلب', 'رجع لحسابك ' + fmt(r.refund) + ' د.ع', 'warn');
       if (balEl) balEl.textContent = fmt(r.balance);
       if (bal2) bal2.textContent = fmt(r.balance);
       loadAccount();
@@ -386,12 +396,98 @@
       }).then(function (r) {
         if (!r.ok) { showMsg(msg, r.error || 'فشل الإرسال', false); return; }
         showMsg(msg, r.message || 'وصلت الحوالة', true);
+        notify('وصلت حوالتك 🧾', 'سيتم شحن حسابك خلال ٢٥ دقيقة إلى ساعة', 'ok');
         payForm.reset();
       }).catch(function () {
         showMsg(msg, 'الصورة كبيرة أو غير صالحة — اختر صورة أصغر', false);
       });
     });
   }
+
+  // ===== جرس الإشعارات =====
+  var NOTIF_KEY = 'khadamatak_notifs';
+  var bellWrap = document.getElementById('bellWrap');
+  var bellBtn = document.getElementById('bellBtn');
+  var bellPanel = document.getElementById('bellPanel');
+  var bellList = document.getElementById('bellList');
+  var bellDot = document.getElementById('bellDot');
+  var bellClear = document.getElementById('bellClear');
+  var notifs = [];
+  try { notifs = JSON.parse(localStorage.getItem(NOTIF_KEY) || '[]') || []; } catch (e) { notifs = []; }
+
+  function saveNotifs() {
+    try { localStorage.setItem(NOTIF_KEY, JSON.stringify(notifs.slice(0, 40))); } catch (e) {}
+  }
+  function timeAgo(ts) {
+    var d = Math.floor((Date.now() - ts) / 1000);
+    if (d < 60) return 'الآن';
+    if (d < 3600) return 'قبل ' + Math.floor(d / 60) + ' دقيقة';
+    if (d < 86400) return 'قبل ' + Math.floor(d / 3600) + ' ساعة';
+    return 'قبل ' + Math.floor(d / 86400) + ' يوم';
+  }
+  function renderNotifs() {
+    if (!bellList) return;
+    bellList.innerHTML = '';
+    if (!notifs.length) {
+      var li = document.createElement('li');
+      li.className = 'b-empty'; li.textContent = 'ماكو إشعارات بعد';
+      bellList.appendChild(li);
+    } else {
+      notifs.slice(0, 30).forEach(function (n) {
+        var li = document.createElement('li');
+        if (n.kind) li.className = n.kind;
+        var t = document.createElement('span');
+        t.className = 'b-title'; t.textContent = n.title;
+        li.appendChild(t);
+        if (n.body) {
+          var b = document.createElement('span');
+          b.textContent = n.body;
+          li.appendChild(b);
+        }
+        var tm = document.createElement('span');
+        tm.className = 'b-time'; tm.textContent = timeAgo(n.ts);
+        li.appendChild(tm);
+        bellList.appendChild(li);
+      });
+    }
+    if (bellDot) bellDot.hidden = !notifs.some(function (n) { return !n.read; });
+  }
+  function notify(title, body, kind) {
+    notifs.unshift({ title: title, body: body || '', kind: kind || '', ts: Date.now(), read: false });
+    notifs = notifs.slice(0, 40);
+    saveNotifs();
+    renderNotifs();
+    if (bellBtn) {
+      bellBtn.classList.remove('ring');
+      void bellBtn.offsetWidth;
+      bellBtn.classList.add('ring');
+    }
+  }
+  if (bellBtn && bellPanel) {
+    bellBtn.addEventListener('click', function () {
+      var open = bellPanel.hidden;
+      bellPanel.hidden = !open;
+      bellBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) {
+        notifs.forEach(function (n) { n.read = true; });
+        saveNotifs();
+        renderNotifs();
+      }
+    });
+    document.addEventListener('click', function (e) {
+      if (bellPanel.hidden) return;
+      if (bellWrap && !bellWrap.contains(e.target)) {
+        bellPanel.hidden = true;
+        bellBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+  if (bellClear) {
+    bellClear.addEventListener('click', function () {
+      notifs = []; saveNotifs(); renderNotifs();
+    });
+  }
+  renderNotifs();
 
   // ===== حالة الموقع: صيانة / مفتوح =====
   var maint = document.getElementById('maint');
@@ -417,5 +513,34 @@
     if (r && r.ok && r.open === false) return; // الموقع مغلق — لا نكمل التحميل
     loadServices().then(loadAccount);
   });
+
+  // فحص دوري: انتهاء الطلبات + وصول الرصيد
+  var lastStatuses = {};
+  function pollAccount() {
+    if (!token()) return;
+    api('/api/orders').then(function (r) {
+      if (!r.ok || !r.orders) return;
+      r.orders.forEach(function (o) {
+        var was = lastStatuses[o.id];
+        if (was && was !== o.status) {
+          if (o.status === 'sent') notify('طلبك قيد التنفيذ 🚀', o.service_name + ' — رقم الطلب #' + o.id, 'ok');
+          else if (o.status === 'failed') notify('انتهى طلبك بالفشل', o.service_name + ' — رجع المبلغ لحسابك', 'err');
+          else if (o.status === 'cancelled') notify('انتهى طلبك بالإلغاء', o.service_name + ' — رجع المبلغ لحسابك', 'warn');
+        }
+        lastStatuses[o.id] = o.status;
+      });
+    });
+    api('/api/me').then(function (r) {
+      if (!r.ok || !r.user) return;
+      var prev = Number(localStorage.getItem('khadamatak_bal') || 'NaN');
+      if (!isNaN(prev) && r.user.balance > prev) {
+        notify('تم شحن رصيدك 💰', 'أُضيف ' + fmt(r.user.balance - prev) + ' د.ع — رصيدك هسه ' + fmt(r.user.balance) + ' د.ع', 'ok');
+      }
+      try { localStorage.setItem('khadamatak_bal', String(r.user.balance)); } catch (e) {}
+      if (balEl) balEl.textContent = fmt(r.user.balance);
+      if (bal2) bal2.textContent = fmt(r.user.balance);
+    });
+  }
+  setInterval(pollAccount, 45000);
   setInterval(checkStatus, 60000);
 })();
