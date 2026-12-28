@@ -347,3 +347,10 @@ footer{margin-top:34px;padding-top:20px;border-top:1px solid var(--line);text-al
 /* ===== الاسم اللاتيني تحت العربي ===== */
 .hero-title .hero-en{display:block;margin-top:6px;font-size:.34em;font-weight:800;
   letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
+
+/* ===== صورة المطوّر ===== */
+.dev-photo{width:76px;height:76px;flex:none;border-radius:50%;object-fit:cover;object-position:center 22%;
+  border:2px solid rgba(45,212,191,.55);box-shadow:0 8px 22px rgba(45,212,191,.28)}
+.dev-loc{display:flex;align-items:center;gap:6px;margin:6px 0 0;color:var(--muted);font-size:.84rem}
+.dev-loc svg{width:15px;height:15px;flex:none;fill:none;stroke:var(--accent);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:520px){.dev-photo{width:64px;height:64px}}
