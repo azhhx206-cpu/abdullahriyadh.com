@@ -116,7 +116,7 @@
       a.classList.toggle("active", a.getAttribute("data-route") === route);
     });
     closeMenu();
-    if (location.hash !== "#" + route) history.replaceState(null, "", "#" + route);
+    if (location.hash) history.replaceState(null, "", location.pathname);
     window.scrollTo({ top: 0, behavior: "smooth" });
     if (route === "account") { loadMe(); loadOrders(); }
     if (route === "settings") loadMe();
@@ -653,6 +653,7 @@
 
     var hash = (location.hash || "").replace("#", "");
     go(ROUTES.indexOf(hash) >= 0 ? hash : "home");
+    if (location.hash) history.replaceState(null, "", location.pathname);
 
     if (state.token) {
       loadMe().then(function (u) {
