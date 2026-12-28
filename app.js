@@ -393,5 +393,29 @@
     });
   }
 
-  loadServices().then(loadAccount);
+  // ===== حالة الموقع: صيانة / مفتوح =====
+  var maint = document.getElementById('maint');
+  function applyStatus(open) {
+    if (!maint) return;
+    maint.hidden = !!open;
+    if (open) {
+      document.body.classList.remove('locked');
+    } else {
+      if (gate) gate.hidden = true;
+      if (panel) panel.hidden = true;
+      document.body.classList.add('locked');
+    }
+  }
+  function checkStatus() {
+    return api('/api/status').then(function (r) {
+      if (r && r.ok) applyStatus(r.open !== false);
+      return r;
+    });
+  }
+
+  checkStatus().then(function (r) {
+    if (r && r.ok && r.open === false) return; // الموقع مغلق — لا نكمل التحميل
+    loadServices().then(loadAccount);
+  });
+  setInterval(checkStatus, 60000);
 })();
