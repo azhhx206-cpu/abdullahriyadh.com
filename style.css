@@ -350,3 +350,4 @@ footer .foot-links a:hover { text-decoration: underline; }
 @media (max-width:900px){ .bell-wrap{inset-block-start:14px; inset-inline-end:14px} }
 @keyframes bellring{0%,100%{transform:rotate(0)}20%{transform:rotate(-12deg)}40%{transform:rotate(10deg)}60%{transform:rotate(-6deg)}80%{transform:rotate(4deg)}}
 .bell.ring{animation:bellring .7s ease}
+body.locked .bell-wrap{display:none}
