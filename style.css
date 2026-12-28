@@ -322,3 +322,31 @@ footer .foot-links a:hover { text-decoration: underline; }
 .maint-brand{display:block;margin-bottom:6px;font-size:15px;font-weight:800;color:var(--accent2);opacity:.9}
 .maint-help{margin:16px 0 0;font-size:14px;color:var(--muted)}
 .maint-help a{color:var(--accent2);text-decoration:none;font-weight:700;border-bottom:1px dashed rgba(34,211,238,.5)}
+
+/* ===== جرس الإشعارات ===== */
+.bell-wrap{position:fixed; inset-block-start:16px; inset-inline-end:18px; z-index:70}
+.bell{position:relative; width:46px; height:46px; border-radius:14px; border:1px solid var(--line);
+  background:var(--card); color:var(--text); cursor:pointer; display:grid; place-items:center;
+  box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.bell svg{width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+.bell:hover{border-color:var(--accent)}
+.bell-dot{position:absolute; inset-block-start:8px; inset-inline-end:9px; width:10px; height:10px; border-radius:50%;
+  background:var(--accent3); box-shadow:0 0 0 3px var(--card)}
+.bell-panel{position:absolute; inset-block-start:56px; inset-inline-end:0; width:320px; max-width:calc(100vw - 36px);
+  background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden;
+  box-shadow:0 22px 50px rgba(0,0,0,.5)}
+.bell-head{display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:12px 14px; border-bottom:1px solid var(--line); font-size:14px}
+.bell-clear{background:none; border:0; color:var(--accent2); font:inherit; font-size:12px; cursor:pointer}
+.bell-list{list-style:none; margin:0; padding:0; max-height:340px; overflow-y:auto}
+.bell-list li{padding:11px 14px; border-bottom:1px solid rgba(255,255,255,.05); font-size:13px; line-height:1.7}
+.bell-list li:last-child{border-bottom:0}
+.bell-list .b-title{display:block; font-weight:700; margin-bottom:2px}
+.bell-list .b-time{display:block; font-size:11px; color:var(--muted); margin-top:3px}
+.bell-list .b-empty{padding:22px 14px; text-align:center; color:var(--muted); font-size:13px}
+.bell-list li.ok .b-title{color:#34d399}
+.bell-list li.warn .b-title{color:#fbbf24}
+.bell-list li.err .b-title{color:#f87171}
+@media (max-width:900px){ .bell-wrap{inset-block-start:14px; inset-inline-end:14px} }
+@keyframes bellring{0%,100%{transform:rotate(0)}20%{transform:rotate(-12deg)}40%{transform:rotate(10deg)}60%{transform:rotate(-6deg)}80%{transform:rotate(4deg)}}
+.bell.ring{animation:bellring .7s ease}
