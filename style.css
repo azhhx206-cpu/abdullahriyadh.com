@@ -86,7 +86,8 @@ p{margin:0 0 .8rem}
 .maint-help{margin-top:16px;font-size:.9rem;color:var(--muted)}
 
 /* ===== بوابة الدخول ===== */
-.gate{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;overflow-y:auto}
+.gate{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;overflow-y:auto;
+  background:radial-gradient(900px 600px at 80% 0%,rgba(168,85,247,.22),transparent 60%),radial-gradient(800px 600px at 10% 100%,rgba(34,211,238,.18),transparent 60%),rgba(5,8,22,.82);backdrop-filter:blur(6px)}
 .gate-card{width:100%;max-width:430px;padding:30px 26px;border-radius:26px;
   background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);backdrop-filter:blur(16px);
   animation:pop .5s cubic-bezier(.2,.9,.3,1.2)}
@@ -130,8 +131,9 @@ input[type=file]{padding:9px;font-size:.85rem}
 .hint{font-size:.8rem;color:var(--muted);margin:0}
 
 /* كابتشا */
-.captcha-row{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center}
-.captcha-q{padding:10px 14px;border-radius:12px;font-weight:800;font-size:1rem;white-space:nowrap;
+.captcha-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
+.captcha-q{grid-column:1/-1}
+.captcha-q{padding:12px 18px;border-radius:12px;font-weight:800;font-size:1.25rem;white-space:nowrap;text-align:center;display:block;
   background:linear-gradient(135deg,rgba(168,85,247,.25),rgba(34,211,238,.25));border:1px solid var(--line);color:var(--txt)}
 .otp-note{font-size:.9rem;color:var(--muted);margin:0}
 
