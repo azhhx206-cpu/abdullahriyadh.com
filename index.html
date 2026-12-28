@@ -150,7 +150,7 @@
       <li><a href="#home" data-route="home" class="active">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>الرئيسية</a></li>
       <li><a href="#services" data-route="services">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>الخدمات</a></li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>اطلب خدمة</a></li>
       <li><a href="#account" data-route="account">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>حسابي</a></li>
       <li><a href="#pay" data-route="pay">
@@ -164,6 +164,7 @@
 
   <div class="side-foot">
     <a class="side-cta" href="#services" data-route="services">اطلب خدمتك</a>
+    <button class="side-out" id="logoutBtn2" type="button">تسجيل الخروج</button>
     <p class="side-note">محمي بـ HTTPS</p>
   </div>
 </aside>
@@ -194,104 +195,43 @@
     <h1 class="hero-title"><span class="shine">خدماتك</span><span class="hero-en">Khadamatak</span></h1>
     <p class="lead">رشق متابعين، لايكات، مشاهدات وتعليقات لحسابك — بأسعار واضحة ورصيد بالدينار العراقي.</p>
     <div class="cta">
-      <a class="btn primary" href="#services" data-route="services">شوف الخدمات</a>
+      <a class="btn primary" href="#services" data-route="services">اطلب خدمة</a>
       <a class="btn ghost" href="#pay" data-route="pay">اشحن رصيدك</a>
     </div>
     <div class="stats">
-      <div class="stat"><strong>١١</strong><span>خدمة متاحة</span></div>
+      <div class="stat"><strong>٢٤/٧</strong><span>طلب فوري</span></div>
       <div class="stat"><strong>٢٤/٧</strong><span>طلب من حسابك</span></div>
       <div class="stat"><strong>HTTPS</strong><span>اتصال مشفّر</span></div>
     </div>
   </section>
 
-  <!-- ===== الخدمات ===== -->
+  <!-- ===== اطلب خدمة ===== -->
   <section id="services" class="page" data-page="services" hidden>
     <header class="page-head">
-      <span class="eyebrow">الخدمات</span>
-      <h2>الخدمات والأسعار</h2>
-      <p class="sub">اضغط على أي خدمة واطلبها مباشرة</p>
+      <span class="eyebrow">اطلب خدمة</span>
+      <h2>اطلب خدمتك الآن</h2>
+      <p class="sub">اختر الخدمة، حدّد الكمية، وحط رابط حسابك — الطلب يشتغل تلقائياً من رصيدك</p>
     </header>
 
-    <div class="table-wrap">
-      <table class="price-table">
-        <caption>الأسعار بالدينار العراقي</caption>
-        <thead>
-          <tr><th>الخدمة</th><th>الكمية</th><th>السعر</th></tr>
-        </thead>
-        <tbody>
-        <tr data-svc="566">
-          <td>متابعين انستغرام عراقيين حقيقيين</td>
-          <td>١٠٠٠ متابع</td>
-          <td class="price">١٠٬٠٠٠ <small>د.ع</small></td>
-        </tr>
-        <tr data-svc="956">
-          <td>متابعين انستغرام خليجيين وعرب</td>
-          <td>١٠٠٠ متابع</td>
-          <td class="price">٨٬٠٠٠ <small>د.ع</small></td>
-        </tr>
-        <tr data-svc="1035">
-          <td>متابعين انستغرام جودة عالية</td>
-          <td>١٠٠٠ متابع</td>
-          <td class="price">١١٬٠٠٠ <small>د.ع</small></td>
-        </tr>
-        <tr data-svc="1034">
-          <td>متابعين انستغرام مؤقتين</td>
-          <td>١٠٠٠ متابع</td>
-          <td class="price">١٬٠٠٠ <small>د.ع</small></td>
-        </tr>
-        <tr data-svc="419">
-          <td>لايكات انستغرام عراقية حقيقية</td>
-          <td>١٠٠٠ لايك</td>
-          <td class="price">٤٬٠٠٠ <small>د.ع</small></td>
-        </tr>
-        <tr data-svc="1011">
-          <td>لايكات انستغرام اقتصادية</td>
-          <td>١٠٠٠ لايك</td>
-          <td class="price">٥٠٠ <small>د.ع</small></td>
-        </tr>
-        <tr data-svc="1032">
-          <td>مشاهدات ريلز انستغرام</td>
-          <td>١٠٬٠٠٠ مشاهدة</td>
-          <td class="price">٥٠٠ <small>د.ع</small></td>
-        </tr>
-        <tr data-svc="642">
-          <td>مشاهدات ستوري انستغرام</td>
-          <td>١٠٠٠ مشاهدة</td>
-          <td class="price">٥٠٠ <small>د.ع</small></td>
-        </tr>
-        <tr data-svc="1033">
-          <td>مشاركات انستغرام (اكسبلور)</td>
-          <td>١٠٬٠٠٠ مشاركة</td>
-          <td class="price">٥٠٠ <small>د.ع</small></td>
-        </tr>
-        <tr data-svc="863">
-          <td>ريبوست انستغرام (إعادة نشر)</td>
-          <td>١٠٠٠ ريبوست</td>
-          <td class="price">٢٬٠٠٠ <small>د.ع</small></td>
-        </tr>
-        <tr data-svc="929">
-          <td>لايكات على تعليق انستغرام</td>
-          <td>١٠٠٠ لايك</td>
-          <td class="price">٥٬٠٠٠ <small>د.ع</small></td>
-        </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <form class="card form order-form" id="orderForm" novalidate>
-      <h3>اطلب خدمة</h3>
-      <label>الخدمة
-        <select name="service" id="svcSelect" required></select>
-      </label>
-      <label>رابط الحساب أو المنشور
-        <input type="url" name="link" required dir="ltr" placeholder="https://www.instagram.com/username">
-      </label>
-      <label>الكمية
-        <input type="number" name="quantity" id="qty" required min="1" step="1">
-      </label>
+    <form class="card form order-form order-hero" id="orderForm" novalidate>
+      <div class="order-grid">
+        <label>الخدمة
+          <select name="service" id="svcSelect" required></select>
+        </label>
+        <label>رابط الحساب أو المنشور
+          <input type="url" name="link" required dir="ltr" placeholder="https://www.instagram.com/username">
+        </label>
+        <label>الكمية
+          <input type="number" name="quantity" id="qty" required min="1" step="1">
+        </label>
+      </div>
       <p class="hint" id="svcHint"></p>
-      <p class="total">المبلغ المطلوب: <strong id="total">٠</strong> د.ع <small class="fee-note">(يشمل عمولة خدمة ١٬٠٠٠ د.ع)</small></p>
-      <button class="btn primary" type="submit">تأكيد الطلب</button>
+      <div class="total-box">
+        <span>المبلغ المطلوب</span>
+        <strong><span id="total">٠</span> <small>د.ع</small></strong>
+        <small class="fee-note">يشمل عمولة خدمة ١٬٠٠٠ د.ع</small>
+      </div>
+      <button class="btn primary big" type="submit">تأكيد الطلب</button>
       <p class="msg" id="orderMsg" role="status"></p>
     </form>
   </section>
