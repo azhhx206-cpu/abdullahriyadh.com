@@ -74,6 +74,32 @@
     var bell = $("#bellBtn");
     if (bell) { bell.classList.remove("ring"); void bell.offsetWidth; bell.classList.add("ring"); }
   }
+  function syncNotifs() {
+    if (!state.token) return Promise.resolve();
+    return api("/api/notifs").then(function (j) {
+      if (!j || !j.ok) return;
+      var list = (j.notifs || []).map(function (n) {
+        return { text: n.text, kind: n.kind || "", at: Number(n.created_at) || Date.now() };
+      });
+      var seen = {};
+      var merged = [];
+      list.concat(loadNotifs()).forEach(function (n) {
+        var k = n.text + "|" + n.at;
+        if (seen[k]) return;
+        seen[k] = 1;
+        merged.push(n);
+      });
+      merged.sort(function (a, b) { return b.at - a.at; });
+      var before = loadNotifs().length;
+      saveNotifs(merged);
+      renderNotifs();
+      if (merged.length > before) {
+        var bell = $("#bellBtn");
+        if (bell) { bell.classList.remove("ring"); void bell.offsetWidth; bell.classList.add("ring"); }
+      }
+    });
+  }
+
   function renderNotifs() {
     var list = loadNotifs();
     var ul = $("#bellList");
@@ -118,7 +144,7 @@
     closeMenu();
     if (location.hash) history.replaceState(null, "", location.pathname);
     window.scrollTo({ top: 0, behavior: "smooth" });
-    if (route === "account") { loadMe(); loadOrders(); }
+    if (route === "account") { loadMe(); loadOrders(); syncNotifs(); }
     if (route === "settings") loadMe();
   }
   function openMenu() {
@@ -480,12 +506,16 @@
     });
 
     // خروج
-    var lb = $("#logoutBtn");
-    if (lb) lb.addEventListener("click", function () {
-      api("/api/logout", { method: "POST" }).then(function () {
-        setSession("", null);
-        showGate(true);
-        gateTab("login");
+    ["#logoutBtn", "#logoutBtn2"].forEach(function (sel) {
+      var lb = $(sel);
+      if (!lb) return;
+      lb.addEventListener("click", function () {
+        api("/api/logout", { method: "POST" }).then(function () {
+          setSession("", null);
+          closeMenu();
+          showGate(true);
+          gateTab("login");
+        });
       });
     });
 
@@ -657,7 +687,7 @@
 
     if (state.token) {
       loadMe().then(function (u) {
-        if (u) { showGate(false); loadOrders(); }
+        if (u) { showGate(false); loadOrders(); syncNotifs(); }
         else { showGate(true); gateTab("login"); }
       });
     } else {
@@ -679,7 +709,8 @@
       api("/api/me").then(function (j) {
         if (j && j.ok) { state.user = j.user; paintUser(); }
       });
-    }, 45000);
+      syncNotifs();
+    }, 20000);
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
