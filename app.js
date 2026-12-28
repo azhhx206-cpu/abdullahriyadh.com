@@ -407,6 +407,7 @@
           rf.reset();
           gateTab("otp");
           msg($("#otpMsg"), j.message || "أرسلنا كود التحقق إلى بريدك", j.mail === "sent" ? "ok" : "bad");
+          if (j.dev_code) msg($("#otpMsg"), "كود التحقق: " + j.dev_code, "ok");
         } else {
           msg(m, (j && j.error) || "تعذّر إنشاء الحساب", "bad");
         }
@@ -442,6 +443,7 @@
       msg(m, "جاري الإرسال…");
       api("/api/otp/resend", { method: "POST", body: { email: state.pendingEmail, purpose: "register" } }).then(function (j) {
         msg(m, (j && j.message) || "أرسلنا كود جديد", j && j.ok ? "ok" : "bad");
+        if (j && j.dev_code) msg(m, "كود التحقق: " + j.dev_code, "ok");
       });
     });
 
@@ -581,6 +583,7 @@
       msg(m, "جاري إرسال الكود…");
       api("/api/settings/otp", { method: "POST", body: { purpose: "username" } }).then(function (j) {
         msg(m, (j && j.message) || "أرسلنا الكود", j && j.ok ? "ok" : "bad");
+        if (j && j.dev_code) msg(m, "كود التحقق: " + j.dev_code, "ok");
       });
     });
 
@@ -613,6 +616,7 @@
       msg(m, "جاري إرسال الكود…");
       api("/api/settings/otp", { method: "POST", body: { purpose: "password" } }).then(function (j) {
         msg(m, (j && j.message) || "أرسلنا الكود", j && j.ok ? "ok" : "bad");
+        if (j && j.dev_code) msg(m, "كود التحقق: " + j.dev_code, "ok");
       });
     });
 
