@@ -365,3 +365,8 @@ footer{margin-top:34px;padding-top:20px;border-top:1px solid var(--line);text-al
   background:linear-gradient(120deg,#e8eef7,#a5f3fc);-webkit-background-clip:text;background-clip:text;color:transparent}
 .dev-note{font-size:.9rem}
 @media(max-width:520px){.dev-photo{width:70px;height:70px}.dev-head h3{font-size:1.12rem}}
+
+/* ===== الشعار الرسمي (صورة) ===== */
+.logo-img{width:52px;height:52px;flex:none;border-radius:16px;object-fit:cover;
+  box-shadow:0 8px 24px rgba(45,212,191,.4);border:1px solid rgba(45,212,191,.35)}
+@media(max-width:520px){.logo-img{width:46px;height:46px;border-radius:14px}}
